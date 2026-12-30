@@ -1,4 +1,3 @@
-"""Сравнение методов: python evaluate.py -> таблица метрик и выдача по каждому вопросу."""
 import json
 from pathlib import Path
 
@@ -58,7 +57,7 @@ def main():
             cells = " | ".join(f"{values[m, col].mean():.3f}" for m in masks)
             lines.append(f"| {name} | {metric} | {cells} |")
 
-    # бутсрапинг
+    # бутстрапинг
     diff = metrics[FULL][:, 1] - metrics["Baseline"][:, 1]
     samples = np.random.default_rng(0).choice(diff, (10_000, len(diff))).mean(axis=1)
     low, high = np.percentile(samples, [2.5, 97.5])
